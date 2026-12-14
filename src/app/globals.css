@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 18% 97%;
+    --foreground: 165 48% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 165 48% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 165 48% 8%;
+    --primary: 166 80% 27%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 154 45% 96%;
+    --secondary-foreground: 167 81% 23%;
+    --muted: 154 35% 95%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 154 45% 94%;
+    --accent-foreground: 165 48% 8%;
+    --destructive: 358 75% 59%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 27% 84%;
+    --ring: 166 80% 27%;
+    --radius: 0.75rem;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-slate-700 antialiased;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply text-ink;
+    text-wrap: balance;
+  }
+  label {
+    @apply mb-1.5 block text-[13px] font-medium text-slate-600;
+  }
+  input,
+  select,
+  textarea {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-compass-500 focus:ring-2 focus:ring-compass-100;
+  }
+  input[aria-invalid="true"],
+  select[aria-invalid="true"],
+  textarea[aria-invalid="true"] {
+    @apply border-red-300 focus:border-red-400 focus:ring-red-100;
+  }
+}
+
+:focus-visible {
+  @apply outline outline-2 outline-offset-2 outline-compass-600;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
