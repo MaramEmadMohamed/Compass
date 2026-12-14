@@ -1,15 +1,11 @@
 # 1. Test Scope & Requirements — Compass
 
-## Purpose
-Focused test plan for **Compass** (`D:\universtiy\Web application\compass`), aligned 1-to-1 with the **Functional Requirements (`FR-01` .. `FR-06`)** defined in the Project Report (`Compass-4-Project-Report.pdf`).
+## Functional Requirements (Aligned 1-to-1 with Report)
 
-## Functional Requirements & Test Traceability Matrix
-
-| FR ID | Functional Requirement (From Project Report) | Test Case ID | Level | Target in Code |
-| :--- | :--- | :--- | :--- | :--- |
-| **FR-01** | Date formatting & safe local date handling across UI views. | **TC-UNIT-01** | Unit | `formatDate()` in `src/lib/utils.ts` |
-| **FR-04** | Focus session logging (`1..600` min) with input validation. | **TC-UNIT-02** | Unit | `api.focusSessionsLog()` in `src/lib/api.ts` |
-| **FR-05** | Goal task breakdown dynamically updates completion percentage (`50%`). | **TC-INT-01** | Integration | `api.createGoal`, `createTask`, `setTaskCompleted`, `goal` |
-| **FR-04** | Dashboard logs 25-minute focus sessions and displays confirmation. | **TC-INT-02** | Integration | `DashboardPage` + `api` + `ProfileProvider` |
-| **FR-02** | Direction Finder evaluates 8 answers and launches a Career Track. | **TC-SYS-01** | System | `DirectionFinderPage` → `api.submitAnswers` → `api.createPath` |
-| **FR-06** | Completing 100% of a goal's tasks automatically marks the goal Completed on Dashboard. | **TC-SYS-02** | System | `GoalDetailPage` → `api.setTaskCompleted` → `DashboardPage` |
+| ID | Requirement / Expected Behavior |
+| :--- | :--- |
+| **FR-01** | The system shall format calendar dates accurately in local time (`formatDate`) and handle empty/null dates safely (`"No date"`). |
+| **FR-02** | The system shall evaluate 8 Direction Finder quiz responses, display the matched career path, and create a Career Track without duplication. |
+| **FR-03** | The system shall manage Career Tracks, Milestones, Lessons, and Learning Resources with automatic milestone status updates. |
+| **FR-04** | The system shall validate and log focus sessions (`1..600` min), validate habit enums, update streaks, and recalculate daily Momentum (`0–100`). |
+| **FR-05** | The system shall validate Goal titles, track task completion percentage (`completedTasks / totalTasks`), and mark a goal `Completed` on Dashboard when 100% of its tasks are completed. |

@@ -6,7 +6,7 @@ import { api } from "@/lib/api";
 import { ProfileProvider } from "@/lib/profile";
 
 describe("Integration Testing", () => {
-  it("TC-INT-01: completing 1 of 2 tasks updates goal progress to 50%", async () => {
+  it("IT-01: completing 1 of 2 tasks updates goal progressPercentage to 50%", async () => {
     const goal = await api.createGoal({ title: "Learn Testing" });
     const t1 = await api.createTask(goal.goalId, { title: "Write unit test" });
     await api.createTask(goal.goalId, { title: "Write system test" });
@@ -19,7 +19,21 @@ describe("Integration Testing", () => {
     expect(updated.progressPercentage).toBe(50);
   });
 
-  it("TC-INT-02: DashboardPage logs 25 min focus and shows confirmation", async () => {
+  it("IT-02: logging daily habits updates streak and increases today's Momentum score", async () => {
+    const beforeMomentum = await api.momentumToday();
+    const habits = await api.habits();
+
+    for (const h of habits) {
+      await api.logHabit(h.habitId, { completedCount: h.targetCountPerDay, status: "Completed" });
+    }
+
+    const afterStreak = await api.streak();
+    const afterMomentum = await api.momentumToday();
+    expect(afterStreak.currentStreakDays).toBe(6);
+    expect(afterMomentum.score).toBeGreaterThan(beforeMomentum.score);
+  });
+
+  it("IT-03: DashboardPage integrates with api and ProfileProvider to log 25 min focus", async () => {
     const user = userEvent.setup();
     render(
       <ProfileProvider>

@@ -8,8 +8,8 @@ import { api } from "@/lib/api";
 import { ProfileProvider } from "@/lib/profile";
 import { mockRouter, navigationState } from "../setup";
 
-describe("System Testing (Aligned with Functional Requirements)", () => {
-  it("TC-SYS-01 (FR-02): user completes Direction Finder quiz and starts a career track", async () => {
+describe("System Testing", () => {
+  it("ST-01 (FR-02): user finishes Direction Finder quiz and launches a career track", async () => {
     const user = userEvent.setup();
     const view = render(
       <ProfileProvider>
@@ -37,7 +37,7 @@ describe("System Testing (Aligned with Functional Requirements)", () => {
     expect(tracks.some((t) => t.title === "Backend Development")).toBe(true);
   });
 
-  it("TC-SYS-02 (FR-06): completing 100% of a goal's tasks should mark it Completed on Dashboard", async () => {
+  it("ST-02 (FR-05): completing 100% of a goal's tasks should mark it Completed on Dashboard", async () => {
     const user = userEvent.setup();
 
     const goal = await api.createGoal({ title: "Finish Graduation Project" });

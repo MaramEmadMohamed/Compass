@@ -2,30 +2,22 @@
 
 ## Test Execution Summary
 - **Project Path**: `D:\universtiy\Web application\compass`
+- **Test Environment**: TypeScript `5.7.2` / Node.js `v24.18.0` / Next.js `15.5.29` / Vitest `v5.1.2` (`jsdom`)
 - **Command**: `npx tsc --noEmit` & `npm test` (`vitest run`)
 - **TypeScript Check**: **PASS** (`0` errors)
-- **Test Summary**: **5 Passed, 1 Failed (6 Total Tests across 3 Files)**
 
-| Level | File | Test Case & FR | Status |
-| :--- | :--- | :--- | :---: |
-| **Unit** | `testing/unit/unit.test.ts` | `TC-UNIT-01 (FR-01)`: `formatDate()` local formatting & null handling | **PASS** |
-| **Unit** | `testing/unit/unit.test.ts` | `TC-UNIT-02 (FR-04)`: `api.focusSessionsLog()` valid & invalid minutes | **PASS** |
-| **Integration** | `testing/integration/integration.test.tsx` | `TC-INT-01 (FR-05)`: Goal + Task completion updates progress to 50% | **PASS** |
-| **Integration** | `testing/integration/integration.test.tsx` | `TC-INT-02 (FR-04)`: `DashboardPage` logs 25 min focus | **PASS** |
-| **System** | `testing/system/system.test.tsx` | `TC-SYS-01 (FR-02)`: Direction Finder quiz → Start career track | **PASS** |
-| **System** | `testing/system/system.test.tsx` | `TC-SYS-02 (FR-06)`: 100% task completion marks goal Completed on Dashboard | **FAIL** |
+| Level | Total | Passed | Failed | Not run |
+| :--- | :---: | :---: | :---: | :---: |
+| Unit | 6 | 6 | 0 | 0 |
+| Integration | 3 | 3 | 0 | 0 |
+| System | 2 | 1 | 1 | 0 |
+| **Overall** | **11** | **10** | **1** | **0** |
 
----
+## Defect Reporting
 
-## Defect Analysis
-
-### Logical Defect (`DEF-01` — Detected by `TC-SYS-02` against `FR-06`)
-- **Severity**: Medium (Business Logic / State Synchronization Bug)
-- **Expected Behavior (`FR-06`)**:
-  When all tasks belonging to a goal are marked as completed (`100%` task progress on `/goals/[id]`), the goal's status should automatically transition to `Completed` so the Dashboard's completed-goals counter updates (`1 completed`).
-- **Actual Behavior**:
-  `TC-SYS-02` marks all tasks done and reaches `100%` on `GoalDetailPage`, but `DashboardPage` still displays `0 completed` (`Unable to find an element with the text: /1 completed/`).
-- **Root Cause (`src/lib/api.ts`)**:
-  `api.setTaskCompleted()` updates `t.isCompleted` and `t.completedAt` on the task and `goalRow()` dynamically calculates `progressPercentage = 100`, **but `setTaskCompleted()` never updates the parent `DbGoal.status` to `"Completed"`**. Consequently, `api.dashboard()` filters `g.goalStatus === "Completed"` and still counts the 100%-done goal as `"In Progress"`.
-- **Conclusion**:
-  5 out of 6 test cases pass cleanly across Unit, Integration, and System levels. The single failing System Test exposes a genuine state-synchronization bug between `Tasks`, `Goals`, and `Dashboard` analytics.
+- **Defect ID / related test ID**: `DEF-01` / `ST-02` (`FR-05`)
+- **Short description**: Completing 100% of a goal's tasks updates `progressPercentage` to `100%`, but `goal.status` remains `"In Progress"` instead of transitioning to `"Completed"`.
+- **Steps to reproduce / input**: Create goal `"Finish Graduation Project"` with 1 task → open `/goals/[id]` → click `"Mark as done"` (`100%`) → open `/dashboard`.
+- **Expected result**: Goal status automatically transitions to `"Completed"` and Dashboard displays `1 completed`.
+- **Actual result**: Dashboard still displays `0 completed` (`TestingLibraryElementError: Unable to find an element with the text: /1 completed/`).
+- **Root cause & fix status**: `api.setTaskCompleted()` in `src/lib/api.ts` updates task completion without updating parent `DbGoal.status`. Status: **Open** (fix planned in `setTaskCompleted` to auto-update `DbGoal.status` when all tasks complete).
