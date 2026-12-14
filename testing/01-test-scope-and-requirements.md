@@ -1,27 +1,15 @@
 # 1. Test Scope & Requirements — Compass
 
 ## Purpose
-Simple, focused test plan for **Compass** (`D:\universtiy\Web application\compass`), covering **Unit**, **Integration**, and **System** testing with one clear test case per requirement so every test is easy to trace and discuss.
+Focused test plan for **Compass** (`D:\universtiy\Web application\compass`), aligned 1-to-1 with the **Functional Requirements (`FR-01` .. `FR-06`)** defined in the Project Report (`Compass-4-Project-Report.pdf`).
 
-## Test Scope & Traceability Matrix
+## Functional Requirements & Test Traceability Matrix
 
-| Test Case ID | Level | Target in Code | Expected Behavior |
-| :--- | :--- | :--- | :--- |
-
-//unit testing
-| **TC-UNIT-01** | Unit | `formatDate()` in `src/lib/utils.ts` | Formats `2026-12-14` as `"14 Dec 2026"` and `null` as `"No date"`. |
-| **TC-UNIT-02** | Unit | `api.focusSessionsLog()` in `src/lib/api.ts` | Logs valid minutes (`25`) and rejects `0` minutes with validation error. |
-
-
-
-//integration testing
-
-| **TC-INT-01** | Integration | `api.createGoal`, `createTask`, `setTaskCompleted`, `goal` | Completing 1 out of 2 tasks updates `goal.progressPercentage` to `50%`. |
-| **TC-INT-02** | Integration | `DashboardPage` + `api` + `ProfileProvider` | Clicking `"Log 25 min focus"` saves the session and shows confirmation text. |
-
-
-
-//system testing
-
-| **TC-SYS-01** | System | `DirectionFinderPage` → `api.submitAnswers` → `api.createPath` | Completing the 8-question quiz generates a recommendation and creates a Career Track. |
-| **TC-SYS-02** | System | `HabitsPage` Energy Windows | User can click an `"Add window"` button on `/habits` to create a custom energy window. |
+| FR ID | Functional Requirement (From Project Report) | Test Case ID | Level | Target in Code |
+| :--- | :--- | :--- | :--- | :--- |
+| **FR-01** | Date formatting & safe local date handling across UI views. | **TC-UNIT-01** | Unit | `formatDate()` in `src/lib/utils.ts` |
+| **FR-04** | Focus session logging (`1..600` min) with input validation. | **TC-UNIT-02** | Unit | `api.focusSessionsLog()` in `src/lib/api.ts` |
+| **FR-05** | Goal task breakdown dynamically updates completion percentage (`50%`). | **TC-INT-01** | Integration | `api.createGoal`, `createTask`, `setTaskCompleted`, `goal` |
+| **FR-04** | Dashboard logs 25-minute focus sessions and displays confirmation. | **TC-INT-02** | Integration | `DashboardPage` + `api` + `ProfileProvider` |
+| **FR-02** | Direction Finder evaluates 8 answers and launches a Career Track. | **TC-SYS-01** | System | `DirectionFinderPage` → `api.submitAnswers` → `api.createPath` |
+| **FR-06** | Completing 100% of a goal's tasks automatically marks the goal Completed on Dashboard. | **TC-SYS-02** | System | `GoalDetailPage` → `api.setTaskCompleted` → `DashboardPage` |
